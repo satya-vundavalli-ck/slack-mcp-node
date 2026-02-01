@@ -1,0 +1,54 @@
+{
+  "name": "slack-mcp-node",
+  "version": "3.2.0",
+  "description": "Node.js MCP server for programmatic Slack workspace access with comprehensive read/write capabilities",
+  "main": "dist/main/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "npm run lint && npm run compile",
+    "clean": "rimraf ./dist",
+    "clean:all": "npm run clean && rimraf ./node_modules",
+    "compile": "tsc",
+    "compile:watch": "tsc --watch",
+    "dev": "tsx src/main/index.ts",
+    "fixit": "npm run lint:fix && npm run prettier:write",
+    "lint": "npm run prettier:check && eslint './src/**/*.ts'",
+    "lint:fix": "eslint --fix './src/**/*.ts'",
+    "prettier": "prettier '**/*.{ts,js,md,json}'",
+    "prettier:check": "npm run prettier -- --list-different",
+    "prettier:write": "npm run prettier -- --write",
+    "start": "node dist/main/index.js",
+    "start:dev": "npm run build && npm run start",
+    "watch": "tsx watch src/main/index.ts"
+  },
+  "keywords": [
+    "slack",
+    "mcp",
+    "model-context-protocol",
+    "slack-api",
+    "workspace-automation"
+  ],
+  "author": "Divyansh Gupta <divyansh_gupta@intuit.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@slack/web-api": "^7.8.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@typescript-eslint/eslint-plugin": "^5.59.11",
+    "@typescript-eslint/parser": "^5.59.11",
+    "eslint": "^8.15.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-import": "^2.20.1",
+    "eslint-plugin-prettier": "^4.0.0",
+    "prettier": "^2.3.2",
+    "rimraf": "^4.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
